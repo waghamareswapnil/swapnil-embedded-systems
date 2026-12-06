@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swapnil Embedded Systems: Embedded Systems Guide</title>
+<meta name="description" content="Swapnil Embedded Systems is an embedded systems guide covering microcontrollers, UART, SPI, I2C, CAN, AUTOSAR layers, and a firmware learning path.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#F5F7FB;--surface:#FFFFFF;--ink:#0E1B35;--muted:#52617D;--line:#DCE3EE;--brand:#1F4FD8;--brand-ink:#FFFFFF;--soft:#E8EEFC;--navy:#0B1B3A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1426;--surface:#121F38;--ink:#E8EEF8;--muted:#A1B1CC;--line:#243452;--brand:#6F93FF;--brand-ink:#0A1426;--soft:#1A2B4D;--navy:#0B1B3A}}
+:root[data-theme="dark"]{--bg:#0A1426;--surface:#121F38;--ink:#E8EEF8;--muted:#A1B1CC;--line:#243452;--brand:#6F93FF;--brand-ink:#0A1426;--soft:#1A2B4D;--navy:#0B1B3A}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em;line-height:1.12}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.logo{display:flex;align-items:center;gap:.6rem;font:800 1.2rem var(--head);color:var(--ink);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:7px;background:var(--brand);display:grid;place-items:center}
+.logo svg{width:18px;height:18px;stroke:var(--brand-ink);fill:none;stroke-width:2}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink)}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:.45rem .7rem;font:500 .95rem var(--body)}
+.hero{background:var(--navy);color:#EAF0FB;padding:4.5rem 0}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800}
+.hero p{color:#B9C7E3;font-size:1.15rem;max-width:48ch;margin:1.2rem 0 1.8rem}
+.hero .btn.alt{color:#EAF0FB}
+.hero .btn{background:#7C9CFF;border-color:#7C9CFF;color:#0B1B3A}
+.hero .btn.alt{background:transparent;color:#EAF0FB;border-color:#6A7FA8}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.scope{background:#0F2347;border:1px solid #28406E;border-radius:12px;padding:1rem}
+.scope label{font-weight:500;color:#EAF0FB}
+.scope input{font:500 1.3rem var(--mono);width:3.1rem;text-align:center;border:2px solid #3A5688;border-radius:6px;background:#0B1B3A;color:#fff;margin-left:.5rem;padding:.2rem}
+.scope .info{font:500 .85rem var(--mono);color:#9FB2D8;margin:.6rem 0}
+.sv{overflow-x:auto}svg.wave{display:block;min-width:460px;width:100%;height:auto}
+.trace{fill:none;stroke:#7C9CFF;stroke-width:3;stroke-linejoin:round}.gl{stroke:#28406E}
+.bl{font:500 12px var(--mono);fill:#9FB2D8;text-anchor:middle}.bv{font:500 14px var(--mono);fill:#fff;text-anchor:middle}
+.scope small{display:block;color:#9FB2D8;margin-top:.5rem;font-size:.85rem;line-height:1.5}
+section.s{padding:4.5rem 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.sh{max-width:640px;margin-bottom:2.2rem}
+.sh h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;margin-bottom:.6rem}
+.sh p{color:var(--muted);margin:0;font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.card .ic{width:44px;height:44px;border-radius:10px;background:var(--soft);display:grid;place-items:center;margin-bottom:.9rem}
+.card .ic svg{width:24px;height:24px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.15rem;font-weight:600;margin-bottom:.4rem}
+.card p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{font:600 .95rem var(--body);padding:.6rem 1.1rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:1.6rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem}
+.panel h3{font-size:1.5rem;font-weight:800;margin-bottom:.6rem}
+.panel p{margin:0 0 .8rem;color:var(--muted)}
+dl{margin:0;display:grid;gap:.7rem}
+dt{font-weight:600;font-size:.85rem;color:var(--muted)}
+dd{margin:0;font-weight:500}
+.layers{display:grid;gap:.6rem;max-width:760px}
+.ly{display:grid;grid-template-columns:230px 1fr;gap:1rem;align-items:center;padding:.9rem 1.1rem;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.ly b{font-family:var(--head);font-size:1.02rem}.ly span{color:var(--muted);font-size:.95rem}
+.ly.hw{background:var(--soft);border-color:var(--brand)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;counter-reset:f}
+.flow div{counter-increment:f;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+.flow div::before{content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:800 .95rem var(--head);margin-bottom:.7rem}
+.flow h3{font-size:1.05rem;font-weight:600;margin-bottom:.3rem}.flow p{margin:0;color:var(--muted);font-size:.95rem}
+.contact{background:var(--navy);color:#EAF0FB;border-radius:16px;padding:2.6rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
+.contact h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+.contact p{margin:.5rem 0 0;color:#B9C7E3}
+.contact .btn{background:#7C9CFF;border-color:#7C9CFF;color:#0B1B3A;font-size:1.1rem}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:2.6rem 0 2rem;color:var(--muted);font-size:.95rem}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{font:600 1rem var(--body);color:var(--ink);margin-bottom:.6rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--brand)}
+.copy{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.2rem;font-size:.88rem}
+@media (max-width:860px){
+.hero .grid,.panel,.fg{grid-template-columns:1fr}
+.menu{display:block}
+nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--surface);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1rem}
+nav.open{display:block}nav ul{flex-direction:column;gap:.2rem}nav a{display:block;padding:.6rem 0}
+.bar>.btn{display:none}.ly{grid-template-columns:1fr;gap:.2rem}.hero{padding:3rem 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+ <a class="logo" href="#home"><i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>Swapnil Embedded Systems</a>
+ <nav id="nav" aria-label="Main"><ul><li><a href="#topics">Topics</a></li><li><a href="#protocols">Protocols</a></li><li><a href="#software">Software</a></li><li><a href="#process">Process</a></li><li><a href="#learn">Learning path</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+ <a class="btn" href="tel:+917798290520">Call Swapnil</a>
+ <button class="menu" id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap grid">
+ <div>
+  <h1>Embedded systems, explained from the register to the road.</h1>
+  <p>Learn how microcontrollers, communication buses, and automotive software stacks work together inside products like lamp controllers and vehicle ECUs.</p>
+  <div class="btns"><a class="btn" href="#topics">Explore topics</a><a class="btn alt" href="#contact">Get in touch</a></div>
+ </div>
+ <div class="scope">
+  <label for="ch">Send one character over UART <input id="ch" maxlength="1" value="A" autocomplete="off"></label>
+  <div class="info" id="uinfo"></div>
+  <div class="sv"><svg class="wave" id="wave" viewBox="0 0 660 160" role="img" aria-label="UART waveform for the typed character"></svg></div>
+  <small>UART 8N1: the line idles high, a start bit pulls it low, eight data bits follow with the least significant bit first, then a stop bit returns it high.</small>
+ </div>
+</div></section>
+
+<section class="s" id="topics"><div class="wrap">
+ <div class="sh"><h2>What you will learn</h2><p>Six core areas that cover the path from a single chip to a production ECU.</p></div>
+ <div class="cards">
+  <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Microcontrollers</h3><p>CPU core, flash, RAM, and peripherals on one chip. Families include ARM Cortex-M, Renesas RH850 and RL78, and ESP32.</p></article>
+  <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 12 3-9 2 3h5"/></svg></div><h3>Peripherals</h3><p>GPIO, ADC, timers, PWM, and communication controllers that do work beside the CPU.</p></article>
+  <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Real-time behavior</h3><p>Interrupts, schedulers, and RTOS tasks. Predictable timing matters more than raw speed.</p></article>
+  <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M7 6h10M6 8l5 9M18 8l-5 9"/></svg></div><h3>Vehicle networks</h3><p>CAN, CAN-FD, and LIN connect ECUs for lighting, body, and powertrain functions.</p></article>
+  <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg></div><h3>Layered software</h3><p>AUTOSAR-style layers keep application logic independent from the chip underneath.</p></article>
+  <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div><h3>Quality and safety</h3><p>MISRA C, static analysis, ASPICE documentation, and hardware testing for reliable firmware.</p></article>
+ </div>
+</div></section>
+
+<section class="s alt" id="protocols"><div class="wrap">
+ <div class="sh"><h2>Communication protocols</h2><p>Pick the protocol by distance, speed, number of devices, and electrical noise.</p></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="panel" role="tabpanel" id="panel"></div>
+</div></section>
+
+<section class="s" id="software"><div class="wrap">
+ <div class="sh"><h2>Layered software in automotive ECUs</h2><p>AUTOSAR Classic splits firmware into layers so features can move between chips with minimal rework.</p></div>
+ <div class="layers">
+  <div class="ly"><b>Application</b><span>Lamp control, diagnostics rules, signal handling.</span></div>
+  <div class="ly"><b>Runtime environment</b><span>Connects application components with each other and with basic software.</span></div>
+  <div class="ly"><b>Services and communication</b><span>Diagnostics, memory services, CAN and LIN stacks.</span></div>
+  <div class="ly"><b>ECU abstraction</b><span>Uniform access to on-board and external devices.</span></div>
+  <div class="ly"><b>Microcontroller abstraction</b><span>Register-level drivers for ADC, PWM, GPIO, CAN, and timers, usually written to MISRA C.</span></div>
+  <div class="ly hw"><b>Hardware</b><span>The microcontroller and its peripherals.</span></div>
+ </div>
+</div></section>
+
+<section class="s alt" id="process"><div class="wrap">
+ <div class="sh"><h2>From requirement to released firmware</h2><p>Each step produces evidence for the next, which is what process models such as ASPICE ask teams to show.</p></div>
+ <div class="flow">
+  <div><h3>Requirements</h3><p>State what the ECU must do, including timing and failure behavior.</p></div>
+  <div><h3>Architecture</h3><p>Split into modules and define interfaces, memory, and task timing.</p></div>
+  <div><h3>Implementation</h3><p>Write drivers and application code, with a review on every change.</p></div>
+  <div><h3>Static analysis</h3><p>Check MISRA compliance and catch defects before the code runs.</p></div>
+  <div><h3>Testing</h3><p>Verify modules on the board, then the system with signals and faults.</p></div>
+  <div><h3>Release</h3><p>Flash the device and archive the build, version, and test results.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="learn"><div class="wrap">
+ <div class="sh"><h2>A learning path</h2><p>A practical order where each skill builds on the one before.</p></div>
+ <div class="cards">
+  <article class="card"><h3>1. C and digital basics</h3><p>Pointers, bit operations, volatile, and reading a datasheet and reference manual.</p></article>
+  <article class="card"><h3>2. One board, many peripherals</h3><p>Blink an LED, read an ADC, generate PWM, and print over UART.</p></article>
+  <article class="card"><h3>3. Buses and sensors</h3><p>Talk to an I2C EEPROM and an SPI device, and capture signals with a logic analyzer.</p></article>
+  <article class="card"><h3>4. Scheduling and RTOS</h3><p>Timer-driven tasks first, then queues, mutexes, and priorities.</p></article>
+  <article class="card"><h3>5. Vehicle networks</h3><p>CAN frames, signal databases, diagnostics, and AUTOSAR layering.</p></article>
+  <article class="card"><h3>6. Quality and safety</h3><p>MISRA, unit testing, documentation, and functional safety thinking.</p></article>
+ </div>
+</div></section>
+
+<section class="s" id="contact" style="padding-top:0"><div class="wrap">
+ <div class="contact"><div><h2>Questions about embedded systems?</h2><p>Call or message Swapnil on +91 77982 90520.</p></div><a class="btn" href="tel:+917798290520">Call +91 77982 90520</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div class="fg">
+  <div><h3>Swapnil Embedded Systems</h3><p style="margin:0;max-width:34ch">An educational guide to embedded systems. Confirm details against your chip's datasheet and your project's requirements.</p></div>
+  <div><h3>Explore</h3><ul><li><a href="#topics">Topics</a></li><li><a href="#protocols">Protocols</a></li><li><a href="#software">Software</a></li><li><a href="#learn">Learning path</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="tel:+917798290520">+91 77982 90520</a></li><li>Pune, India</li></ul></div>
+ </div>
+ <div class="copy">© 2026 Swapnil Embedded Systems. All rights reserved.</div>
+</div></footer>
+<script>
+(function(){
+var inp=document.getElementById('ch'),svg=document.getElementById('wave'),info=document.getElementById('uinfo'),NS='http://www.w3.org/2000/svg';
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function draw(){
+ var c=inp.value||'A',code=c.charCodeAt(0)&255,seq=[0],L=['start','D0','D1','D2','D3','D4','D5','D6','D7','stop'],i;
+ for(i=0;i<8;i++)seq.push((code>>i)&1);seq.push(1);
+ while(svg.firstChild)svg.removeChild(svg.firstChild);
+ var left=24,bw=56,hi=44,lo=100;
+ for(i=0;i<=10;i++)svg.appendChild(el('line',{x1:left+i*bw,y1:22,x2:left+i*bw,y2:118,'class':'gl'}));
+ var d='M0 '+hi+' L'+left+' '+hi,last=1;
+ seq.forEach(function(b,i){var x0=left+i*bw,y=b?hi:lo;if(b!==last)d+=' L'+x0+' '+y;d+=' L'+(x0+bw)+' '+y;last=b;
+  svg.appendChild(el('text',{x:x0+bw/2,y:14,'class':'bv'},String(b)));
+  svg.appendChild(el('text',{x:x0+bw/2,y:140,'class':'bl'},L[i]));});
+ d+=' L660 '+hi;svg.appendChild(el('path',{d:d,'class':'trace'}));
+ info.textContent="'"+c+"' = 0x"+('0'+code.toString(16).toUpperCase()).slice(-2)+" = "+('00000000'+code.toString(2)).slice(-8)+" (LSB first)";
+}
+inp.addEventListener('input',draw);inp.addEventListener('focus',function(){inp.select()});draw();
+
+var P=[
+['UART','Asynchronous serial link. Both ends agree on a baud rate and frame each byte with start and stop bits.','Debug consoles, GPS, BLE and Wi-Fi modules.','2 (TX, RX)','Commonly 9.6 kbps to 1 Mbps'],
+['SPI','Synchronous. A master drives the clock and selects one device at a time using chip-select while data moves both ways.','Flash memory, displays, ADCs, LED driver ICs.','4 (SCK, MOSI, MISO, CS)','Often 1 to 50 Mbps'],
+['I2C','Two shared wires. Each device has an address and the master talks to one address at a time.','EEPROMs, sensors, real-time clocks.','2 (SDA, SCL)','100 kHz, 400 kHz, or 1 MHz'],
+['CAN / CAN-FD','Differential two-wire bus where every node sees every message. Message IDs set priority and arbitration lets the highest priority frame win.','In-vehicle networks between ECUs: lighting, body, powertrain.','2 (CAN_H, CAN_L)','Up to 1 Mbps classic; CAN-FD data phase up to about 8 Mbps'],
+['LIN','Single-wire bus scheduled by a master node. A cheaper, slower companion to CAN.','Mirrors, seats, simple lamp and switch modules.','1 data wire','Up to 20 kbps']];
+var tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+function show(n){
+ var b=tabs.children,i;for(i=0;i<b.length;i++){b[i].setAttribute('aria-selected',i===n);b[i].tabIndex=i===n?0:-1}
+ var p=P[n];panel.innerHTML='';
+ var l=document.createElement('div'),r=document.createElement('dl');
+ l.innerHTML='<h3></h3><p></p><p></p>';l.children[0].textContent=p[0];l.children[1].textContent=p[1];l.children[2].textContent='Typical use: '+p[2];
+ [['Wires',p[3]],['Typical speed',p[4]]].forEach(function(x){var t=document.createElement('dt'),v=document.createElement('dd');t.textContent=x[0];v.textContent=x[1];r.appendChild(t);r.appendChild(v)});
+ panel.appendChild(l);panel.appendChild(r);
+}
+P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=p[0];
+ b.addEventListener('click',function(){show(i)});
+ b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=(i+k+P.length)%P.length;show(n);tabs.children[n].focus()}});
+ tabs.appendChild(b)});
+show(0);
+
+var mb=document.getElementById('mb'),nav=document.getElementById('nav');
+mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+})();
+</script>
+</body>
+</html>
