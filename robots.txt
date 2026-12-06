@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waghamareswapnil.github.io/swapnil-embedded-systems/sitemap.xml
